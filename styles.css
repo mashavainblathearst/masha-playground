@@ -1,0 +1,2255 @@
+/* =========================================================
+   Carolyn Bessette Kennedy Spring Style (editorial article)
+   ========================================================= */
+
+/* ---------- Custom fonts: Modern MT Pro Extended ---------- */
+@font-face {
+	font-family: "Modern MT Pro Extended";
+	src: url("fonts/Font_Files/Web_Fonts/WOFF2/ModernMTPro-Extended.woff2") format("woff2"),
+	     url("fonts/Font_Files/Web_Fonts/WOFF/ModernMTPro-Extended.woff") format("woff");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Modern MT Pro Extended";
+	src: url("fonts/Font_Files/Web_Fonts/WOFF2/ModernMTPro-ExtendedItalic.woff2") format("woff2"),
+	     url("fonts/Font_Files/Web_Fonts/WOFF/ModernMTPro-ExtendedItalic.woff") format("woff");
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+}
+
+:root {
+	--color-bg: #ffffff;
+	--color-ink: #111111;
+	--color-muted: #666666;
+	--color-rule: #e5e5e5;
+	--color-rule-strong: #111111;
+	--color-accent: #111111;
+	--color-pink: #f7e6e1;
+	--font-serif: "Modern MT Pro Extended", Georgia, "Times New Roman", serif;
+	--font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+	--measure: 680px;
+	--gutter: 24px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+	margin: 0;
+	padding: 0;
+	background: var(--color-bg);
+	color: var(--color-ink);
+	font-family: var(--font-sans);
+	font-size: 16px;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+/* ---------- Utility bar ---------- */
+.utility-bar {
+	border-bottom: 1px solid var(--color-rule);
+	background: #fafafa;
+	font-size: 11px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+.utility-inner {
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 8px 24px;
+	display: flex;
+	justify-content: flex-end;
+	gap: 12px;
+	color: var(--color-muted);
+}
+.utility-link:hover { color: var(--color-ink); }
+.utility-sep { color: #ccc; }
+
+/* ---------- Masthead ---------- */
+.masthead {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	padding: 20px 24px;
+	border-bottom: 1px solid var(--color-rule);
+	max-width: 1280px;
+	margin: 0 auto;
+}
+.masthead-left { display: flex; gap: 8px; }
+.masthead-right { display: flex; justify-content: flex-end; }
+
+.icon-btn {
+	width: 36px;
+	height: 36px;
+	border: none;
+	background: transparent;
+	cursor: pointer;
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	color: var(--color-ink);
+}
+.icon-btn span {
+	display: block;
+	width: 18px;
+	height: 1.5px;
+	background: var(--color-ink);
+}
+
+.logo {
+	font-family: var(--font-serif);
+	font-weight: 400;
+	font-size: 44px;
+	letter-spacing: 0.02em;
+	line-height: 1;
+}
+
+.subscribe-btn {
+	font-size: 11px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	border: 1px solid var(--color-ink);
+	padding: 10px 18px;
+	font-weight: 600;
+	transition: background .15s ease, color .15s ease;
+}
+.subscribe-btn:hover {
+	background: var(--color-ink);
+	color: #fff;
+}
+
+/* ---------- Primary nav ---------- */
+.primary-nav {
+	border-bottom: 1px solid var(--color-rule);
+	overflow-x: auto;
+}
+.primary-nav ul {
+	list-style: none;
+	margin: 0 auto;
+	padding: 14px 24px;
+	display: flex;
+	gap: 28px;
+	justify-content: center;
+	max-width: 1280px;
+	white-space: nowrap;
+}
+.primary-nav a {
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--color-ink);
+	position: relative;
+	padding-bottom: 4px;
+}
+.primary-nav a:hover,
+.primary-nav a.active {
+	color: var(--color-ink);
+}
+.primary-nav a.active::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -14px;
+	height: 2px;
+	background: var(--color-ink);
+}
+
+/* ---------- Breadcrumb ---------- */
+.breadcrumb {
+	max-width: var(--measure);
+	margin: 28px auto 8px;
+	padding: 0 var(--gutter);
+	font-size: 11px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--color-muted);
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+.breadcrumb a:hover { color: var(--color-ink); }
+.breadcrumb span { color: #bbb; }
+
+/* ---------- Article ---------- */
+.article {
+	max-width: var(--measure);
+	margin: 0 auto;
+	padding: 16px var(--gutter) 80px;
+}
+
+.article-header { text-align: center; margin-bottom: 32px; }
+
+.article-title {
+	font-family: var(--font-serif);
+	font-weight: 400;
+	font-size: clamp(30px, 4.6vw, 50px);
+	line-height: 1.1;
+	letter-spacing: 0;
+	margin: 12px 0 20px;
+}
+
+.dek {
+	font-family: var(--font-serif);
+	font-style: italic;
+	font-size: 19px;
+	line-height: 1.5;
+	color: #333;
+	margin: 0 auto 28px;
+	max-width: 560px;
+}
+
+.byline {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 16px 0;
+	border-top: 1px solid var(--color-rule);
+	border-bottom: 1px solid var(--color-rule);
+	font-size: 12px;
+	color: var(--color-muted);
+	flex-wrap: wrap;
+	gap: 12px;
+}
+.byline-left { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.byline-right { display: flex; gap: 16px; align-items: center; }
+.author { font-weight: 600; color: var(--color-ink); text-transform: uppercase; letter-spacing: 0.08em; }
+.author a { border-bottom: 1px solid transparent; }
+.author a:hover { border-color: var(--color-ink); }
+.pubdate { text-transform: uppercase; letter-spacing: 0.06em; }
+.read-time { text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; }
+.share-btn, .bookmark-btn {
+	background: transparent;
+	border: 1px solid var(--color-rule);
+	padding: 6px 10px;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 11px;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	cursor: pointer;
+	color: var(--color-ink);
+	transition: border-color .15s ease, background .15s ease;
+}
+.share-btn:hover, .bookmark-btn:hover { border-color: var(--color-ink); background: #fafafa; }
+
+/* ---------- Hero figure ---------- */
+.hero-figure {
+	margin: 0 calc(-1 * var(--gutter)) 36px;
+	position: relative;
+}
+.hero-figure img {
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+}
+/* ---------- Try-on pill ---------- */
+/* Wrapper lives in normal document flow and uses position: sticky so the
+   pill scrolls with the body, then locks at top: 64px once it reaches it. */
+.try-on-sticky {
+	position: sticky;
+	top: 64px;
+	z-index: 50;
+	margin-top: -60px;   /* pulls the pill up to overlap the bottom of the hero image */
+	margin-bottom: 28px;
+	display: flex;
+	justify-content: center;
+	pointer-events: none; /* let clicks pass through the empty wrapper area */
+}
+
+.try-on-pill {
+	pointer-events: auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 48px;
+	padding: 10px 16px;
+	border: 0;
+	border-radius: 8px;
+	box-sizing: border-box;
+
+	/* Light beige, frosted glass */
+	background: rgba(238, 226, 208, 0.55);
+	-webkit-backdrop-filter: blur(18px) saturate(170%);
+	backdrop-filter: blur(18px) saturate(170%);
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+
+	font-family: var(--font-sans);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: #1a1a1a;
+
+	cursor: pointer;
+	transition:
+		min-width 0.35s cubic-bezier(.2,.7,.2,1),
+		padding 0.35s cubic-bezier(.2,.7,.2,1),
+		gap 0.35s cubic-bezier(.2,.7,.2,1),
+		border-radius 0.35s cubic-bezier(.2,.7,.2,1),
+		transform 0.35s cubic-bezier(.2,.7,.2,1),
+		background 0.25s ease,
+		box-shadow 0.25s ease;
+}
+
+.try-on-pill:hover {
+	background: rgba(238, 226, 208, 0.8);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.try-on-pill:focus-visible {
+	outline: 2px solid #1a1a1a;
+	outline-offset: 2px;
+}
+
+.pill-icon {
+	width: 16px;
+	height: 16px;
+	flex: 0 0 16px;
+	display: block;
+}
+
+.pill-label {
+	line-height: 1;
+	white-space: nowrap;
+	overflow: hidden;
+	max-width: 200px;
+	opacity: 1;
+	transition:
+		max-width 0.35s cubic-bezier(.2,.7,.2,1),
+		opacity 0.2s ease,
+		margin 0.35s cubic-bezier(.2,.7,.2,1);
+}
+
+/* Compact label shown only in the collapsed tab state, beneath the icon. */
+.pill-label-compact {
+	display: block;
+	font-family: var(--font-sans);
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	line-height: 1.2;
+	white-space: nowrap;
+	color: #1a1a1a;
+	/* Hidden in the expanded row state. */
+	max-width: 0;
+	max-height: 0;
+	opacity: 0;
+	overflow: hidden;
+	transition:
+		max-width 0.35s cubic-bezier(.2,.7,.2,1),
+		max-height 0.35s cubic-bezier(.2,.7,.2,1),
+		opacity 0.2s ease 0.1s;
+}
+
+/* ---- Collapsed (tab) state ----
+   Once the user has scrolled comfortably past the hero, JS adds
+   .is-collapsed to the wrapper. The pill slides flush with the left
+   edge of the viewport and the label animates away, leaving just the
+   hanger icon visible like a tab anchored to the side of the screen. */
+.try-on-sticky.is-collapsed {
+	justify-content: flex-start;
+	/* Bleed the wrapper out to the left viewport edge, cancelling the
+	   article's horizontal padding. */
+	margin-left: calc(-1 * var(--gutter));
+}
+
+.try-on-sticky.is-collapsed .try-on-pill {
+	min-width: 48px;
+	padding: 6px 8px;
+	gap: 0px;
+	flex-direction: column;
+	border-radius: 0 8px 8px 0;
+}
+
+.try-on-sticky.is-collapsed .pill-label {
+	max-width: 0;
+	opacity: 0;
+	margin-left: -8px; /* collapses the original 8px gap */
+}
+
+.try-on-sticky.is-collapsed .pill-label-compact {
+	max-width: 120px;
+	max-height: 24px;
+	opacity: 1;
+}
+
+/* Safari fallback when backdrop-filter is unsupported — near-solid beige. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+	.try-on-pill {
+		background: rgba(238, 226, 208, 0.96);
+	}
+}
+
+.hero-figure figcaption,
+.look-figure figcaption {
+	font-size: 11px;
+	color: var(--color-muted);
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+	padding: 8px var(--gutter) 0;
+	text-align: right;
+}
+
+/* ---------- Body prose ---------- */
+.article-body p {
+	font-family: var(--font-serif);
+	font-size: 19px;
+	line-height: 1.65;
+	color: #1a1a1a;
+	margin: 0 0 20px;
+}
+.article-body .lede { font-size: 20px; }
+
+.dropcap {
+	float: left;
+	font-family: var(--font-serif);
+	font-weight: 400;
+	font-size: 72px;
+	line-height: 0.9;
+	padding: 6px 10px 0 0;
+	color: var(--color-ink);
+}
+
+/* ---------- Section rule ---------- */
+.section-rule {
+	border: none;
+	border-top: 1px solid var(--color-ink);
+	width: 60px;
+	margin: 56px auto;
+}
+
+/* ---------- Look section ---------- */
+.look { margin: 48px 0; }
+
+.look-title {
+	font-family: var(--font-serif);
+	font-weight: 400;
+	font-size: clamp(22px, 2.8vw, 32px);
+	line-height: 1.2;
+	margin: 0 0 24px;
+	text-align: left;
+}
+
+.look-figure { margin: 0 0 24px; }
+.look-figure img {
+	width: 100%;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+}
+
+.look p {
+	font-family: var(--font-serif);
+	font-size: 18px;
+	line-height: 1.65;
+	color: #1a1a1a;
+	margin: 0 0 32px;
+}
+
+/* ---------- Product grid ---------- */
+/* Single-column stacked layout: each product spans the full article width. */
+.product-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 40px;
+	margin: 28px 0 0;
+}
+.product-grid-wide {
+	grid-template-columns: 1fr;
+}
+
+.product {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	font-size: 13px;
+	align-items: center;
+	text-align: center;
+}
+
+.product-image {
+	background: #f2efec;
+	aspect-ratio: 4 / 5;
+	overflow: hidden;
+	margin-bottom: 6px;
+	width: 100%;
+	max-width: 360px;
+}
+.product-image img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform .35s ease;
+}
+.product:hover .product-image img { transform: scale(1.04); }
+
+.product-brand {
+	font-family: var(--font-sans);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	margin: 2px 0 0;
+	color: var(--color-ink);
+}
+
+.product-name {
+	font-family: var(--font-serif);
+	font-style: italic;
+	font-size: 13px;
+	color: #333;
+	margin: 0;
+	line-height: 1.35;
+}
+
+.product-price {
+	margin-top: 4px;
+	display: inline-block;
+	padding: 10px 20px;
+	border: 1px solid var(--color-ink);
+	background: var(--color-ink);
+	color: #ffffff;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	text-align: center;
+	transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.product-price:hover {
+	background: #ffffff;
+	color: var(--color-ink);
+}
+.strike {
+	text-decoration: line-through;
+	color: rgba(255, 255, 255, 0.6);
+	margin-right: 4px;
+	font-weight: 400;
+}
+.product-price:hover .strike {
+	color: var(--color-muted);
+}
+
+/* ---------- Shop more ---------- */
+.shop-more { margin: 56px 0; }
+.shop-more-title {
+	font-family: var(--font-serif);
+	font-weight: 400;
+	font-size: clamp(20px, 2.4vw, 28px);
+	line-height: 1.2;
+	text-align: center;
+	margin: 0 0 32px;
+}
+
+/* ---------- Trust ---------- */
+.trust { text-align: center; margin: 40px 0; }
+.trust-title {
+	font-family: var(--font-serif);
+	font-weight: 400;
+	font-size: 20px;
+	margin: 0 0 12px;
+	letter-spacing: 0.04em;
+}
+.trust p {
+	font-size: 13px;
+	color: var(--color-muted);
+	max-width: 560px;
+	margin: 0 auto;
+	line-height: 1.6;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+	background: #111;
+	color: #f5f5f5;
+	padding: 56px 24px 40px;
+	text-align: center;
+}
+.footer-logo {
+	font-family: var(--font-serif);
+	font-weight: 400;
+	font-size: 40px;
+	margin-bottom: 28px;
+}
+.footer-links {
+	list-style: none;
+	padding: 0;
+	margin: 0 auto 28px;
+	max-width: 900px;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px 20px;
+	font-size: 11px;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+.footer-links a { color: #ccc; }
+.footer-links a:hover { color: #fff; }
+.footer-legal,
+.footer-copy {
+	font-size: 11px;
+	color: #999;
+	letter-spacing: 0.04em;
+	margin: 4px 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+	.masthead { padding: 14px 16px; }
+	.logo { font-size: 32px; }
+	.subscribe-btn { padding: 8px 12px; font-size: 10px; }
+	.utility-inner { padding: 6px 16px; font-size: 10px; }
+	.primary-nav ul { gap: 18px; padding: 12px 16px; justify-content: flex-start; }
+	.article { padding: 12px 16px 60px; }
+	.article-title { font-size: 32px; }
+	.dek { font-size: 16px; }
+	.byline { flex-direction: column; align-items: flex-start; gap: 8px; }
+	.byline-right { width: 100%; justify-content: flex-start; }
+	.article-body p,
+	.article-body .lede,
+	.look p { font-size: 17px; }
+	.look-title { font-size: 24px; }
+	.hero-figure { margin-left: -16px; margin-right: -16px; }
+	.hero-figure img { aspect-ratio: 4 / 5; }
+	.product-grid,
+	.product-grid-wide {
+		gap: 36px;
+		margin: 20px 0 0;
+	}
+	.dropcap { font-size: 56px; }
+	.try-on-pill { padding: 9px 14px; font-size: 10px; letter-spacing: 0.12em; }
+	/* Mobile margin-top is computed by JS (positionPillForMobile) so the
+	   pill initially sits 48px above the bottom of the viewport. */
+	.try-on-sticky.is-collapsed { margin-left: -16px; } /* match mobile article padding */
+}
+
+/* =========================================================
+   Lookbook overlay
+   Fullscreen modal that opens when the "Try on this look"
+   pill is tapped. Mirrors the Figma "avatar-003" frames.
+   ========================================================= */
+.lookbook-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 200;
+	background: #f5f5f4;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(12px);
+	transition: opacity 240ms ease, transform 240ms ease, visibility 0s linear 240ms;
+}
+.lookbook-overlay.is-open {
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0);
+	transition: opacity 240ms ease, transform 240ms ease, visibility 0s linear 0s;
+}
+.lookbook-overlay[aria-hidden="false"] { pointer-events: auto; }
+
+/* Lock page scroll while the overlay is open */
+body.lookbook-open { overflow: hidden; }
+
+.lookbook-inner {
+	flex: 1 1 auto;
+	overflow-y: auto;
+	overflow-x: hidden;
+	-webkit-overflow-scrolling: touch;
+	padding: 16px 24px 140px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+/* ---------- Top bar ---------- */
+.lookbook-topbar {
+	position: relative;
+	width: 100%;
+	max-width: 336px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px 0 8px;
+}
+.lookbook-back {
+	position: absolute;
+	left: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	background: transparent;
+	border: 0;
+	padding: 8px;
+	margin: -8px 0 -8px -8px;
+	cursor: pointer;
+	color: #0a0a0a;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 8px;
+	transition: background 160ms ease;
+}
+.lookbook-back:hover { background: rgba(0, 0, 0, 0.06); }
+.lookbook-back:active { background: rgba(0, 0, 0, 0.12); }
+.lookbook-eyebrow {
+	font-family: var(--font-serif);
+	font-weight: 400;
+	font-size: 24px;
+	line-height: 1.2;
+	letter-spacing: -0.5px;
+	color: #0a0a0a;
+	margin: 0;
+}
+/* ---------- Header (title, author, dek) ---------- */
+.lookbook-header {
+	width: 100%;
+	max-width: 336px;
+	text-align: center;
+	padding: 8px 0 10px;
+	color: #0a0a0a;
+}
+.lookbook-title {
+	font-family: var(--font-serif);
+	font-weight: 400;
+	font-size: 32px;
+	line-height: 1.1;
+	letter-spacing: -0.96px;
+	margin: 0 0 8px;
+}
+.lookbook-author {
+	font-family: var(--font-sans);
+	font-size: 12px;
+	font-weight: 400;
+	letter-spacing: 0.04em;
+	margin: 0 0 16px;
+	text-transform: none;
+}
+.lookbook-dek {
+	font-family: var(--font-sans);
+	font-weight: 300;
+	font-size: 16px;
+	line-height: 1.2;
+	margin: 0;
+}
+
+/* ---------- Product grid ---------- */
+.lookbook-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 100px);
+	gap: 8px;
+	margin-top: 16px;
+}
+.lb-tile {
+	position: relative;
+	width: 100px;
+	height: 125px; /* 4/5 aspect */
+	padding: 0;
+	margin: 0;
+	background: #ffffff;
+	border: 0.5px solid #d4d4d4;
+	cursor: pointer;
+	overflow: hidden;
+	transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.lb-tile img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+.lb-tile-placeholder {
+	cursor: default;
+	background: #ffffff;
+}
+
+/* Selection marker: a filled black circle with a white plus icon
+   (minus when selected), inset 4px from the tile's edges. */
+.lb-tile-marker {
+	position: absolute;
+	right: 4px;
+	bottom: 4px;
+	width: 24px;
+	height: 24px;
+	background-color: #0a0a0a;
+	border-radius: 50%;
+	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'><line x1='12' y1='7' x2='12' y2='17'/><line x1='7' y1='12' x2='17' y2='12'/></svg>");
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 24px 24px;
+	transition: background-color 160ms ease;
+	pointer-events: none;
+}
+
+/* Selected state */
+.lb-tile[aria-pressed="true"] {
+	border: 1px solid #0a0a0a;
+}
+/* Marker swaps to a white minus glyph to telegraph "tap to remove". */
+.lb-tile[aria-pressed="true"] .lb-tile-marker {
+	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'><line x1='7' y1='12' x2='17' y2='12'/></svg>");
+}
+.lb-tile:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 2px; }
+
+/* ---------- Footer: dual-state (empty hint / active drawer) ---------- */
+.lookbook-footer {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 1;
+	pointer-events: none; /* re-enabled on children */
+}
+/* Hint + CTA share the same bottom slot and crossfade between
+   states. Both are absolutely positioned at bottom: 0 with a
+   higher z-index than the drawer, so the drawer slides up from
+   *behind* them. */
+.lookbook-hint,
+.lookbook-cta {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 2;
+	margin: 0;
+	transition: opacity 240ms ease;
+}
+.lookbook-hint {
+	pointer-events: auto;
+	padding: 22px 16px 26px;
+	text-align: center;
+	background: #000000;
+	color: #ffffff;
+	font-family: var(--font-sans);
+	font-size: 11px;
+	font-weight: 500;
+	letter-spacing: 0.12em;
+	opacity: 1;
+}
+.lookbook-cta {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 68px;
+	background: #000000;
+	color: #ffffff;
+	border: 0;
+	padding: 0 8px;
+	font-family: var(--font-sans);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	cursor: pointer;
+	opacity: 0;
+	pointer-events: none;
+}
+.lookbook-cta:hover { background: #1a1a1a; }
+.lookbook-cta:active { background: #2a2a2a; }
+
+/* Drawer: sits directly above the CTA (bottom: 68px). Initial
+   transform pushes its own height down, tucking it fully behind
+   the CTA. On active state it slides up, appearing to emerge
+   from behind the CTA. */
+.lookbook-drawer {
+	pointer-events: auto;
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 64px; /* flush with the top edge of the CTA */
+	z-index: 1;
+	background: #ffffff;
+	box-shadow: 0 -10px 20px 0 rgba(0, 0, 0, 0.25);
+	padding: 10px 12px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	transform: translateY(100%);
+	transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* Drawer strip: a fixed 5-slot row (matches Figma 552:2969).
+   Selected products fill slots left-to-right; unfilled slots
+   stay invisible (no stroke, no fill) until a product lands in
+   them. Each slot flexes to an equal share of the strip width,
+   staying ~66×80px on a 390px-wide drawer. */
+.lookbook-drawer-strip {
+	display: flex;
+	gap: 8px;
+	width: 100%;
+	max-width: 390px;
+	padding: 0;
+}
+.lookbook-drawer-strip .lb-slot {
+	flex: 1 1 0;
+	min-width: 0;
+	aspect-ratio: 100 / 125;
+	max-height: 80px;
+	border: 0.5px solid #d4d4d4;
+	background: #ffffff;
+	overflow: hidden;
+	transition: border-color 160ms ease, background 160ms ease;
+}
+.lookbook-drawer-strip .lb-slot.is-empty {
+	border-color: transparent;
+	background: transparent;
+}
+.lookbook-drawer-strip .lb-slot img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+/* Empty state: hint visible, CTA + drawer hidden. */
+.lookbook-footer[data-state="empty"] .lookbook-hint { opacity: 1; pointer-events: auto; }
+.lookbook-footer[data-state="empty"] .lookbook-cta { opacity: 0; pointer-events: none; }
+.lookbook-footer[data-state="empty"] .lookbook-drawer { transform: translateY(100%); }
+
+/* Active state: CTA crossfades in to replace the hint, drawer slides up. */
+.lookbook-footer[data-state="active"] .lookbook-hint { opacity: 0; pointer-events: none; }
+.lookbook-footer[data-state="active"] .lookbook-cta { opacity: 1; pointer-events: auto; }
+.lookbook-footer[data-state="active"] .lookbook-drawer { transform: translateY(0); }
+
+/* =========================================================
+   Step 3: Choose your journey (Figma node 552:3086)
+   ========================================================= */
+
+/* Header swap: article header (title/author/dek) is used for steps
+   1–2; the journey header ("Choose your journey" + dek) takes over
+   in step 3. */
+.lookbook-header-journey { display: none; }
+.lookbook-overlay[data-step="journey"] .lookbook-header-article { display: none; }
+.lookbook-overlay[data-step="journey"] .lookbook-header-journey { display: block; }
+.lookbook-overlay[data-step="journey"] .lookbook-header-journey .lookbook-title {
+	font-size: 36px;
+	line-height: 1.05;
+	margin-bottom: 14px;
+}
+
+.lookbook-journey {
+	display: none;
+	width: 100%;
+	max-width: 380px;
+	flex-direction: column;
+	gap: 16px;
+	margin-top: 16px;
+}
+.lookbook-overlay[data-step="journey"] .lookbook-journey { display: flex; }
+.lookbook-overlay[data-step="journey"] .lookbook-grid { display: none; }
+/* Step-3 footer uses the hint slot (same black/white bar), so the
+   drawer + CTA need to stay tucked away regardless of selection. */
+.lookbook-overlay[data-step="journey"] .lookbook-cta { opacity: 0; pointer-events: none; }
+.lookbook-overlay[data-step="journey"] .lookbook-drawer { transform: translateY(100%); }
+.lookbook-overlay[data-step="journey"] .lookbook-hint { opacity: 1; pointer-events: auto; }
+
+.journey-cards {
+	display: flex;
+	gap: 12px;
+	width: 100%;
+}
+
+.journey-card {
+	flex: 1 1 0;
+	min-width: 0;
+	background: #ffffff;
+	border: 0.5px solid #d4d4d4;
+	border-radius: 8px;
+	padding: 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	text-align: center;
+	cursor: pointer;
+	font: inherit;
+	color: inherit;
+	transition: box-shadow 180ms ease, transform 180ms ease, border-color 180ms ease, opacity 180ms ease;
+}
+.journey-card:hover {
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+	transform: translateY(-2px);
+	border-color: #0a0a0a;
+}
+.journey-card:active { transform: translateY(0); }
+.journey-card:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 2px; }
+
+/* Selected journey card: darker border + subtle lift. The non-selected
+   sibling dims slightly to emphasize the active choice. */
+.journey-card[aria-checked="true"] {
+	border: 1.5px solid #0a0a0a;
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+.journey-cards.has-selection .journey-card[aria-checked="false"] {
+	opacity: 0.65;
+}
+
+.journey-title {
+	font-family: var(--font-sans);
+	font-weight: 500;
+	font-size: 16px;
+	line-height: 1.2;
+	color: #000000;
+	margin: 0;
+}
+.journey-sub {
+	font-family: var(--font-sans);
+	font-weight: 300;
+	font-size: 14px;
+	line-height: 1.2;
+	color: #000000;
+	margin: 0;
+}
+.journey-desc {
+	font-family: var(--font-sans);
+	font-weight: 300;
+	font-size: 12px;
+	line-height: 1.2;
+	color: #000000;
+	margin: 0;
+}
+
+.journey-img {
+	width: 100%;
+	border-radius: 4px;
+	overflow: hidden;
+	position: relative;
+	background: #ffffff;
+}
+.journey-img img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+/* Avatar card: soft beige tint overlay as in the Figma. */
+.journey-img-avatar { aspect-ratio: 400 / 500; }
+.journey-img-avatar::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: #eae8dd;
+	mix-blend-mode: darken;
+	pointer-events: none;
+	border-radius: inherit;
+}
+.journey-img-moodboard { aspect-ratio: 928 / 1152; }
+
+/* ---------- Email capture (revealed after a journey card is picked) ---------- */
+.journey-auth {
+	width: 100%;
+	display: none;
+	flex-direction: column;
+	gap: 10px;
+	margin-top: 4px;
+}
+.journey-auth.is-visible {
+	display: flex;
+	animation: journeyAuthIn 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes journeyAuthIn {
+	from { opacity: 0; transform: translateY(8px); }
+	to   { opacity: 1; transform: translateY(0); }
+}
+
+.auth-google {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	width: 100%;
+	height: 48px;
+	background: #ffffff;
+	border: 0.5px solid #d4d4d4;
+	border-radius: 2px;
+	padding: 0 16px;
+	font: inherit;
+	font-family: var(--font-sans);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	color: #0a0a0a;
+	cursor: pointer;
+	transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+.auth-google:hover {
+	border-color: #0a0a0a;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.auth-google:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 2px; }
+.auth-google-icon { flex: 0 0 18px; }
+.auth-google-label { line-height: 1; }
+
+.auth-sep {
+	text-align: center;
+	font-family: var(--font-sans);
+	font-weight: 300;
+	font-size: 12px;
+	color: #0a0a0a;
+	margin: 2px 0;
+}
+
+.auth-email-wrap { display: block; width: 100%; }
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+.auth-email {
+	width: 100%;
+	height: 48px;
+	background: #d4d4d4;
+	border: 0;
+	border-radius: 2px;
+	padding: 0 16px;
+	font-family: var(--font-sans);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.14em;
+	color: #0a0a0a;
+	text-transform: uppercase;
+}
+.auth-email::placeholder {
+	color: #6b6b6b;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+.auth-email:focus {
+	outline: 2px solid #0a0a0a;
+	outline-offset: 1px;
+	background: #e8e8e8;
+}
+
+.auth-continue {
+	width: 100%;
+	height: 48px;
+	background: #0a0a0a;
+	color: #ffffff;
+	border: 0;
+	border-radius: 2px;
+	font-family: var(--font-sans);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: background 160ms ease, transform 160ms ease;
+}
+.auth-continue:hover { background: #1f1f1f; }
+.auth-continue:active { transform: scale(0.99); }
+.auth-continue:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 2px; }
+
+.auth-legal {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	padding: 2px 2px 0;
+	font-family: var(--font-sans);
+	font-weight: 300;
+	font-size: 11px;
+	line-height: 1.3;
+	color: #3a3a3a;
+	cursor: pointer;
+	user-select: none;
+}
+.auth-legal-check {
+	flex: 0 0 14px;
+	width: 14px;
+	height: 14px;
+	margin-top: 1px;
+	accent-color: #0a0a0a;
+	cursor: pointer;
+}
+
+/* ---------- Responsive: narrow phones ---------- */
+@media (max-width: 380px) {
+	.lookbook-grid { grid-template-columns: repeat(3, 1fr); width: 100%; }
+	.lb-tile { width: auto; aspect-ratio: 100 / 125; height: auto; }
+	.lookbook-title { font-size: 28px; letter-spacing: -0.8px; }
+}
+
+/* ---------- Desktop: keep the mobile-first composition centered ---------- */
+@media (min-width: 641px) {
+	.lookbook-inner { padding-top: 40px; padding-bottom: 200px; }
+	.lookbook-topbar,
+	.lookbook-header { max-width: 440px; }
+	.lookbook-grid { grid-template-columns: repeat(3, 120px); gap: 10px; }
+	.lb-tile { width: 120px; height: 150px; }
+	.lookbook-hint { padding: 24px 16px 28px; font-size: 12px; }
+	.lookbook-drawer { padding: 14px 16px; }
+	.lookbook-drawer-strip { max-width: 480px; }
+}
+
+/* =========================================================
+   Avatar onboarding overlay
+   Full-viewport modal that opens after "Continue" in Step 3.
+   Shows a sequence of 4 pre-rendered mockup images
+   (assets/onboarding/avatar-onboarding-00{1..4}.jpg). Tap
+   anywhere to advance. Tapping past the last screen closes.
+   ========================================================= */
+.avatar-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 300;
+	background: #000000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(12px);
+	transition: opacity 260ms ease, transform 260ms ease, visibility 0s linear 260ms;
+}
+.avatar-overlay.is-open {
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0);
+	transition: opacity 260ms ease, transform 260ms ease, visibility 0s linear 0s;
+}
+body.avatar-open { overflow: hidden; }
+
+/* Stage holds all 4 mockup images stacked on top of each other; only
+   the one marked .is-active is visible. */
+.avatar-stage {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.avatar-screen {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	max-width: 100%;
+	max-height: 100%;
+	width: auto;
+	height: 100%;
+	object-fit: contain;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 280ms ease;
+	will-change: opacity;
+}
+.avatar-screen.is-active {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+/* Tap target: covers the lower ~45% of the viewport, where the
+   primary CTA ("Begin" / "Upload" / "Finish") sits in every mockup.
+   Kept visually empty so the image underneath does the talking. */
+.avatar-advance {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 45%;
+	background: transparent;
+	border: 0;
+	padding: 0;
+	margin: 0;
+	cursor: pointer;
+	appearance: none;
+	-webkit-tap-highlight-color: transparent;
+	z-index: 2;
+}
+.avatar-advance:focus-visible {
+	outline: 2px solid rgba(255, 255, 255, 0.6);
+	outline-offset: -6px;
+}
+
+/* Close (X) button: top-right, subtle glass chip over the image. */
+.avatar-close {
+	position: absolute;
+	top: 16px;
+	right: 16px;
+	z-index: 3;
+	width: 40px;
+	height: 40px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(0, 0, 0, 0.45);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+	color: #ffffff;
+	border: 0;
+	border-radius: 999px;
+	cursor: pointer;
+	transition: background 160ms ease, transform 160ms ease;
+}
+.avatar-close:hover { background: rgba(0, 0, 0, 0.65); }
+.avatar-close:active { transform: scale(0.96); }
+.avatar-close:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.8); outline-offset: 2px; }
+
+/* Step dots: centered above the advance tap target. Purely
+   decorative — JS keeps them in sync with the active screen. */
+.avatar-progress {
+	position: absolute;
+	left: 50%;
+	transform: translateX(-50%);
+	bottom: calc(45% + 12px); /* sits just above the tap area */
+	display: flex;
+	gap: 6px;
+	z-index: 3;
+	pointer-events: none;
+}
+.avatar-dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.35);
+	transition: background 200ms ease, transform 200ms ease;
+}
+.avatar-dot.is-active {
+	background: #ffffff;
+	transform: scale(1.15);
+}
+
+/* Desktop: letterbox the phone-aspect image and add subtle framing. */
+@media (min-width: 641px) {
+	.avatar-screen {
+		height: min(100%, 900px);
+		border-radius: 24px;
+	}
+	.avatar-progress { bottom: calc(45% + 20px); }
+}
+
+/* =========================================================
+   Loading overlay
+   Shows after the avatar onboarding finishes: a Lookbook app
+   bar on top, an Instagram-style sponsored-story frame with
+   the ad video, and a "Loading your virtual closet…" status.
+   ========================================================= */
+.loading-overlay {
+	position: fixed;
+	inset: 0;
+	/* Must sit above .lv-overlay (500) so the replay flow
+	   (try-on / regenerate) can cover the lookbook view with
+	   the loading ad a second time. */
+	z-index: 600;
+	background: #ffffff;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 260ms ease, visibility 0s linear 260ms;
+}
+.loading-overlay.is-open {
+	opacity: 1;
+	visibility: visible;
+	transition: opacity 260ms ease, visibility 0s linear 0s;
+}
+body.loading-open { overflow: hidden; }
+
+/* ---------- Top app bar ---------- */
+.loading-appbar {
+	width: 100%;
+	max-width: 480px;
+	display: grid;
+	grid-template-columns: 40px 1fr 40px;
+	align-items: center;
+	padding: 16px 20px;
+	gap: 12px;
+	background: #ffffff;
+}
+.loading-menu {
+	width: 32px;
+	height: 32px;
+	background: transparent;
+	border: 0;
+	padding: 0;
+	cursor: pointer;
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+}
+.loading-menu span {
+	display: block;
+	width: 20px;
+	height: 1.5px;
+	background: #0a0a0a;
+}
+.loading-appbar-title {
+	font-family: var(--font-serif);
+	font-weight: 400;
+	font-size: 22px;
+	line-height: 1.2;
+	letter-spacing: -0.2px;
+	color: #0a0a0a;
+	margin: 0;
+	text-align: center;
+}
+.loading-user {
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	overflow: hidden;
+	background: #e5e5e5;
+	justify-self: end;
+}
+.loading-user img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+/* ---------- Story frame ---------- */
+.loading-story {
+	position: relative;
+	width: 100%;
+	max-width: 480px;
+	flex: 1 1 auto;
+	background: #cdcdcd;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+/* Top meta row: account on the left, actions on the right. */
+.story-meta {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 14px 10px;
+	color: #0a0a0a;
+}
+.story-account {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-family: var(--font-sans);
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: -0.1px;
+	color: #0a0a0a;
+}
+.story-account-avatar {
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	background: #0a0a0a;
+	display: inline-block;
+	flex: 0 0 26px;
+}
+.story-verified { display: inline-block; }
+
+.story-actions { display: inline-flex; align-items: center; gap: 10px; color: #0a0a0a; }
+.story-more,
+.story-close {
+	background: transparent;
+	border: 0;
+	padding: 4px;
+	cursor: pointer;
+	color: inherit;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 999px;
+	transition: background 160ms ease;
+}
+.story-more:hover,
+.story-close:hover { background: rgba(0, 0, 0, 0.06); }
+.story-close:focus-visible,
+.story-more:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 2px; }
+
+/* Video fills the remaining space. object-fit: contain keeps the
+   full ad visible (matches the framed look of the mockup). */
+.story-video-wrap {
+	position: relative;
+	flex: 1 1 auto;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+}
+.story-video {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	background: #cdcdcd;
+	display: block;
+}
+
+/* Status message pinned to the bottom of the story frame. */
+.loading-status {
+	font-family: var(--font-sans);
+	font-size: 14px;
+	font-weight: 400;
+	color: #111111;
+	text-align: center;
+	margin: 0;
+	padding: 18px 16px 22px;
+	background: #ffffff;
+}
+.loading-ellipsis {
+	display: inline-block;
+	animation: loadingEllipsis 1.2s steps(4, end) infinite;
+	overflow: hidden;
+	vertical-align: bottom;
+	width: 1ch;
+	text-align: left;
+}
+@keyframes loadingEllipsis {
+	0%   { width: 0;   }
+	33%  { width: 1ch; }
+	66%  { width: 2ch; }
+	100% { width: 3ch; }
+}
+
+/* Desktop: cap the phone-shaped composition and center it. */
+@media (min-width: 641px) {
+	.loading-overlay { background: #111111; justify-content: center; }
+	.loading-appbar,
+	.loading-story {
+		max-width: 420px;
+	}
+	.loading-appbar { border-radius: 24px 24px 0 0; margin-top: 32px; }
+	.loading-story {
+		flex: 0 1 auto;
+		height: min(82vh, 820px);
+		border-radius: 0 0 24px 24px;
+		margin-bottom: 32px;
+	}
+}
+
+/* =========================================================
+   AI avatar shopping view (.lv-overlay)
+   Opens after the loading ad ends. Shows the generated avatar
+   wearing the selected look; toggles to a product thumbnail
+   grid. Follows the Figma mockup for layout + chrome.
+   ========================================================= */
+
+.lv-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 500;
+	background: #ffffff;
+	display: flex;
+	flex-direction: column;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity 260ms ease, visibility 0s linear 260ms;
+}
+.lv-overlay.is-open {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transition: opacity 260ms ease, visibility 0s linear 0s;
+}
+body.lv-open { overflow: hidden; }
+
+/* The frame contains all view content and stretches full-height.
+   Using flex column + an expanding canvas ensures the regenerate
+   bar always rests at the bottom of the screen regardless of the
+   avatar image's aspect ratio. */
+.lv-frame {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	min-height: 100%;
+	background: #ffffff;
+}
+
+/* ---------- App bar (menu · Lookbook · user) ---------- */
+.lv-appbar {
+	flex: 0 0 auto;
+	display: grid;
+	grid-template-columns: 40px 1fr 40px;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 16px 12px;
+	background: #ffffff;
+	border-bottom: 0;
+}
+.lv-menu {
+	position: relative;
+	width: 32px;
+	height: 32px;
+	background: transparent;
+	border: 0;
+	padding: 0;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+.lv-menu-line {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	display: block;
+	width: 20px;
+	height: 1.5px;
+	background: #0a0a0a;
+	transform-origin: 50% 50%;
+	transform: translate(-50%, -50%);
+	transition: transform 220ms ease, opacity 160ms ease, top 220ms ease;
+}
+.lv-menu-line:nth-child(1) { transform: translate(-50%, calc(-50% - 6px)); }
+.lv-menu-line:nth-child(3) { transform: translate(-50%, calc(-50% + 6px)); }
+
+/* Morph into an × when the menu is open. */
+.lv-menu[aria-expanded="true"] .lv-menu-line:nth-child(1) {
+	transform: translate(-50%, -50%) rotate(45deg);
+}
+.lv-menu[aria-expanded="true"] .lv-menu-line:nth-child(2) {
+	opacity: 0;
+}
+.lv-menu[aria-expanded="true"] .lv-menu-line:nth-child(3) {
+	transform: translate(-50%, -50%) rotate(-45deg);
+}
+.lv-menu:focus-visible { outline: 2px solid #111111; outline-offset: 2px; border-radius: 4px; }
+.lv-appbar-title {
+	font-family: var(--font-serif);
+	font-weight: 400;
+	font-size: 22px;
+	line-height: 1.2;
+	letter-spacing: -0.2px;
+	color: #0a0a0a;
+	margin: 0;
+	text-align: center;
+}
+.lv-user {
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	overflow: hidden;
+	background: #e5e5e5;
+	justify-self: end;
+}
+.lv-user img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+/* ---------- Article context row ---------- */
+.lv-article {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 8px 16px 14px;
+	background: #ffffff;
+}
+.lv-bookmark {
+	flex: 0 0 auto;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	background: transparent;
+	border: 1px solid #111111;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #111111;
+	padding: 0;
+	transition: background 160ms ease, color 160ms ease;
+}
+.lv-bookmark svg path { transition: fill 160ms ease; }
+.lv-bookmark[aria-pressed="true"] { background: #111111; color: #ffffff; }
+.lv-bookmark[aria-pressed="true"] svg path { fill: currentColor; }
+.lv-bookmark:focus-visible { outline: 2px solid #111111; outline-offset: 2px; }
+
+.lv-article-text { min-width: 0; }
+.lv-eyebrow {
+	font-family: var(--font-sans);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: #111111;
+	margin: 0 0 4px;
+}
+.lv-title {
+	font-family: var(--font-serif);
+	font-weight: 400;
+	font-size: 19px;
+	line-height: 1.22;
+	letter-spacing: -0.2px;
+	color: #111111;
+	margin: 0;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+/* ---------- Canvas (stage + floating controls) ---------- */
+.lv-canvas {
+	position: relative;
+	flex: 1 1 auto;
+	background: #F5F5F4;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	transition: background 240ms ease;
+}
+/* Products mode swaps the cream-gray stage for a clean white
+   canvas so the categorized rows read as a browse surface. */
+.lv-canvas[data-view="products"] {
+	background: #ffffff;
+}
+
+/* Avatar / products swap driven by [data-view]. */
+.lv-stage {
+	position: relative;
+	flex: 1 1 auto;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 0;
+}
+.lv-avatar-img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	object-position: center bottom;
+	display: block;
+	transition: opacity 260ms ease, transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.lv-canvas[data-view="products"] .lv-avatar-img {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+/* ---------- Products browse view ----------
+   Categorized horizontal-scrolling rows (Top/Dresses, Bottoms,
+   Shoes, Accessories) of products featured in the article.
+   Selected items show a black circular ✓ badge. */
+.lv-products {
+	position: absolute;
+	inset: 0;
+	padding: 10px 0 120px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity 260ms ease, visibility 0s linear 260ms;
+	overflow-y: auto;
+	background: #ffffff;
+}
+.lv-canvas[data-view="products"] .lv-products {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transition: opacity 260ms ease, visibility 0s linear 0s;
+}
+
+.lv-prod-row {
+	padding: 6px 0 8px;
+}
+.lv-prod-heading {
+	font-family: var(--font-sans);
+	font-size: 13px;
+	font-weight: 500;
+	color: #111111;
+	margin: 0 0 8px;
+	padding: 0 16px;
+	letter-spacing: 0.01em;
+}
+.lv-prod-sub {
+	font-weight: 400;
+	color: #111111;
+}
+
+/* Horizontal scrolling row of product tiles. Hide the scrollbar
+   but keep it scrollable — partial 5th item bleeds off the right
+   edge to hint at overflow (matches the Figma composition). */
+.lv-prod-scroll {
+	display: flex;
+	gap: 10px;
+	padding: 4px 16px 6px;
+	overflow-x: auto;
+	overflow-y: hidden;
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+	scroll-snap-type: x proximity;
+	-webkit-overflow-scrolling: touch;
+}
+.lv-prod-scroll::-webkit-scrollbar { display: none; }
+
+.lv-prod-item {
+	flex: 0 0 auto;
+	width: 72px;
+	background: transparent;
+	border: 0;
+	padding: 0;
+	cursor: pointer;
+	position: relative;
+	scroll-snap-align: start;
+}
+.lv-prod-card {
+	position: relative;
+	display: block;
+	width: 72px;
+	height: 72px;
+	background: #ffffff;
+	border: 1px solid transparent;
+	border-radius: 10px;
+	overflow: hidden;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+	transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.lv-prod-card img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	background: #f4f4f3;
+}
+.lv-prod-item:hover .lv-prod-card { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); }
+.lv-prod-item.is-selected .lv-prod-card {
+	border-color: #111111;
+}
+.lv-prod-item:focus-visible { outline: 2px solid #111111; outline-offset: 3px; border-radius: 12px; }
+
+.lv-prod-check {
+	position: absolute;
+	right: -4px;
+	bottom: -4px;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: #111111;
+	color: #ffffff;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 0 0 2px #ffffff;
+}
+.lv-prod-item.is-selected .lv-prod-check { display: inline-flex; }
+.lv-prod-check svg { display: block; }
+
+/* Legacy vertical-column tile styles — kept as no-op fallbacks
+   in case older markup still references .lv-product-tile. */
+.lv-product-tile {
+	margin: 0;
+	background: #ffffff;
+	border-radius: 6px;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+.lv-product-tile img {
+	width: 100%;
+	flex: 1 1 auto;
+	min-height: 0;
+	object-fit: cover;
+	display: block;
+	background: #f0f0f0;
+}
+.lv-product-tile figcaption {
+	font-family: var(--font-sans);
+	font-size: 12px;
+	font-weight: 500;
+	color: #111111;
+	padding: 8px 10px 10px;
+	letter-spacing: 0.02em;
+}
+
+/* Regeneration pulse: dim + scale the avatar briefly while the
+   swap happens so the user sees a "new render" cue. */
+.lv-canvas.is-regenerating .lv-avatar-img {
+	opacity: 0.25;
+	transform: scale(0.99);
+	filter: blur(1.5px);
+	animation: lvRegenPulse 900ms ease-in-out 1;
+}
+@keyframes lvRegenPulse {
+	0%   { opacity: 1;    filter: blur(0);    transform: scale(1); }
+	45%  { opacity: 0.18; filter: blur(3px);  transform: scale(0.985); }
+	100% { opacity: 1;    filter: blur(0);    transform: scale(1); }
+}
+
+/* ---------- Fanned product stack (floats on canvas) ----------
+   Two visual states:
+     collapsed → three cards fanned in a 68×84 footprint with
+                 a small cart badge, pinned bottom-right.
+     expanded  → three labelled tiles in a vertical column,
+                 pinned to the same bottom anchor but growing
+                 upward. Cart badge hidden.
+   (Figma: 558-3480 collapsed, 558-3553 expanded.)              */
+.lv-stack {
+	position: absolute;
+	right: 16px;
+	bottom: 76px;
+	width: 68px;
+	height: 84px;
+	background: transparent;
+	border: 0;
+	padding: 0;
+	cursor: pointer;
+	z-index: 3;
+}
+.lv-stack-tile {
+	position: absolute;
+	inset: 0;
+	display: block;
+	transform-origin: 50% 100%;
+}
+.lv-stack-card {
+	position: absolute;
+	inset: 0;
+	background: #ffffff;
+	border-radius: 6px;
+	overflow: hidden;
+	box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+	display: block;
+}
+.lv-stack-card img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+.lv-stack-back  { transform: rotate(-8deg) translate(-6px, -2px); opacity: 0.82; }
+.lv-stack-mid   { transform: rotate(6deg)  translate(4px, -1px);  opacity: 0.92; }
+.lv-stack-front { transform: rotate(0);     }
+
+/* Product-name caption — hidden in the collapsed fan, shown
+   in the expanded column. */
+.lv-stack-name { display: none; }
+
+.lv-stack-cart {
+	position: absolute;
+	left: -6px;
+	bottom: -6px;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: #111111;
+	color: #ffffff;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 4;
+	box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+.lv-stack:focus-visible { outline: 2px solid #111111; outline-offset: 4px; border-radius: 6px; }
+
+/* Hide the fanned stack when the user has switched to the
+   products grid (the grid itself is the primary product UI). */
+.lv-canvas[data-view="products"] .lv-stack { display: none; }
+
+/* ---------- Expanded vertical column (Figma 558:3553) ----------
+   Cards unstack into a 56-wide column. column-reverse is used so
+   the "front" tile (hero piece) sits at the top of the column,
+   matching the Figma layout while preserving the collapsed DOM
+   order (back → mid → front). */
+.lv-stack.is-expanded {
+	width: 56px;
+	height: auto;
+	display: flex;
+	flex-direction: column-reverse;
+	align-items: stretch;
+	gap: 16px;
+}
+.lv-stack.is-expanded .lv-stack-tile {
+	position: relative;
+	inset: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	width: 56px;
+	opacity: 1;
+	transform: none;
+	animation: lvStackTileIn 180ms ease both;
+}
+.lv-stack.is-expanded .lv-stack-card {
+	position: relative;
+	inset: auto;
+	width: 56px;
+	height: 56px;
+	border-radius: 12px;
+	box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+.lv-stack.is-expanded .lv-stack-name {
+	display: block;
+	font-family: var(--font-unica, "Neue Haas Unica Pro", "Helvetica Neue", Arial, sans-serif);
+	font-weight: 300;
+	font-size: 10px;
+	line-height: 1.2;
+	color: #000000;
+	width: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	text-align: left;
+}
+.lv-stack.is-expanded .lv-stack-cart { display: none; }
+
+@keyframes lvStackTileIn {
+	from { opacity: 0; transform: translateY(4px); }
+	to   { opacity: 1; transform: translateY(0);   }
+}
+
+/* ---------- Bottom action row ---------- */
+.lv-bottom {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 14px 16px 16px;
+	gap: 12px;
+	z-index: 2;
+	background: linear-gradient(to top, rgba(245,245,244,0.92), rgba(245,245,244,0));
+	pointer-events: none;
+}
+/* Products mode uses a white canvas, so the bottom fade must
+   match to avoid the translucent gray stripe. */
+.lv-canvas[data-view="products"] .lv-bottom {
+	background: linear-gradient(to top, rgba(255,255,255,0.95), rgba(255,255,255,0));
+}
+.lv-bottom > * { pointer-events: auto; }
+
+.lv-save {
+	background: transparent;
+	border: 0;
+	padding: 6px 2px;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-family: var(--font-sans);
+	font-size: 14px;
+	font-weight: 500;
+	color: #111111;
+	letter-spacing: 0;
+}
+.lv-save svg { display: block; }
+.lv-save:hover { opacity: 0.8; }
+.lv-save:focus-visible { outline: 2px solid #111111; outline-offset: 2px; border-radius: 4px; }
+
+.lv-toggle {
+	display: inline-flex;
+	align-items: center;
+	background: #ffffff;
+	border: 1px solid #111111;
+	border-radius: 6px;
+	overflow: hidden;
+}
+.lv-toggle-btn {
+	width: 44px;
+	height: 36px;
+	background: #ffffff;
+	border: 0;
+	padding: 0;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #111111;
+	transition: background 160ms ease, color 160ms ease;
+}
+.lv-toggle-btn + .lv-toggle-btn { border-left: 1px solid #111111; }
+.lv-toggle-btn.is-active {
+	background: #111111;
+	color: #ffffff;
+}
+.lv-toggle-btn:focus-visible { outline: 2px solid #111111; outline-offset: -2px; }
+.lv-toggle-btn svg { display: block; }
+
+/* ---------- Regenerate action bar ---------- */
+.lv-regenerate {
+	flex: 0 0 auto;
+	width: 100%;
+	background: #111111;
+	color: #ffffff;
+	border: 0;
+	padding: 20px 16px;
+	font-family: var(--font-sans);
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: background 160ms ease;
+}
+.lv-regenerate:hover { background: #000000; }
+.lv-regenerate:focus-visible { outline: 2px solid #ffffff; outline-offset: -4px; }
+
+/* Products-mode variant of the action bar: neutral gray,
+   dark text — prompts the user to pick new products rather
+   than regenerate the avatar. It's a status label, not a CTA,
+   so it doesn't feel clickable. */
+.lv-regenerate.is-products {
+	background: #d5d4d2;
+	color: #111111;
+	font-weight: 500;
+	cursor: default;
+}
+.lv-regenerate.is-products:hover { background: #d5d4d2; }
+.lv-regenerate.is-products:focus-visible { outline: 2px solid #111111; outline-offset: -4px; }
+
+/* "TRY ON NOW" state: the selection has drifted from the
+   rendered avatar, so the bar turns into a primary black CTA
+   that commits the new look. Visually identical to the default
+   REGENERATE AVATAR bar. */
+.lv-regenerate.is-tryon {
+	background: #111111;
+	color: #ffffff;
+	font-weight: 600;
+	cursor: pointer;
+}
+.lv-regenerate.is-tryon:hover { background: #000000; }
+.lv-regenerate.is-tryon:focus-visible { outline: 2px solid #ffffff; outline-offset: -4px; }
+
+/* ---------- Side menu (hamburger-triggered) ---------- */
+/* The panel covers the frame below the app bar so the hamburger /
+   × toggle and the Lookbook title stay visible while the menu
+   is open. Uses aria-hidden for state. */
+.lv-menu-panel {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 62px; /* below the app bar */
+	bottom: 0;
+	background: #ffffff;
+	z-index: 10;
+	overflow-y: auto;
+	transform: translateX(-8px);
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity 220ms ease, transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 260ms;
+	border-top: 1px solid #efefef;
+}
+.lv-menu-panel.is-open {
+	transform: translateX(0);
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transition: opacity 220ms ease, transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0s;
+}
+
+.lv-menu-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.lv-menu-item + .lv-menu-item { border-top: 1px solid #e6e6e6; }
+
+.lv-menu-row {
+	width: 100%;
+	background: transparent;
+	border: 0;
+	padding: 16px 18px;
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	text-align: left;
+	cursor: pointer;
+	color: #111111;
+	transition: background 160ms ease;
+}
+.lv-menu-row:hover { background: #f7f7f6; }
+.lv-menu-row:focus-visible { outline: 2px solid #111111; outline-offset: -2px; }
+
+.lv-menu-icon {
+	flex: 0 0 auto;
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	background: #111111;
+	color: #ffffff;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+.lv-menu-icon svg { display: block; }
+
+.lv-menu-text {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+.lv-menu-title {
+	font-family: var(--font-serif);
+	font-weight: 400;
+	font-size: 20px;
+	line-height: 1.2;
+	letter-spacing: -0.2px;
+	color: #111111;
+}
+.lv-menu-sub {
+	font-family: var(--font-sans);
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 1.3;
+	color: #111111;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* When the menu is open we don't want the canvas / regenerate
+   bar underneath to be interactive or focusable. */
+.lv-frame.menu-open .lv-canvas,
+.lv-frame.menu-open .lv-article,
+.lv-frame.menu-open .lv-regenerate {
+	visibility: hidden;
+}
+
+/* ---------- Desktop: keep the view phone-shaped & centered ---------- */
+@media (min-width: 641px) {
+	.lv-overlay { background: #111111; justify-content: center; align-items: center; }
+	.lv-frame {
+		max-width: 420px;
+		height: min(92vh, 880px);
+		min-height: 0;
+		border-radius: 24px;
+		overflow: hidden;
+		box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+		position: relative;
+	}
+}

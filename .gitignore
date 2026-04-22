@@ -1,0 +1,8 @@
+.DS_Store
+.vscode/
+.idea/
+node_modules/
+**/figma-tmp/
+
+# Local asset zip backup — redundant with the /assets folder.
+assets.zip
