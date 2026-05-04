@@ -203,7 +203,16 @@ img {
 	font-size: clamp(30px, 4.6vw, 50px);
 	line-height: 1.1;
 	letter-spacing: 0;
-	margin: 12px 0 20px;
+	margin: 12px 0 8px;
+}
+
+.article-branch {
+	font-family: var(--font-sans);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.06em;
+	color: var(--color-muted);
+	margin: 0 0 18px;
 }
 
 .dek {
@@ -642,6 +651,210 @@ img {
 	/* Mobile margin-top is computed by JS (positionPillForMobile) so the
 	   pill initially sits 48px above the bottom of the viewport. */
 	.try-on-sticky.is-collapsed { margin-left: -16px; } /* match mobile article padding */
+}
+
+/* =========================================================
+   Fly-up Lookbook promo (Figma 659:2675 mobile, 659:2697 desktop)
+   Slides up from the bottom after a delay; uses fly-up-creative video.
+   ========================================================= */
+.fly-up-lookbook {
+	--fly-up-bg: #f2eee6;
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 150;
+	background: var(--fly-up-bg);
+	box-shadow: 0 -10px 20px rgba(0, 0, 0, 0.2);
+	transform: translate3d(0, 100%, 0);
+	transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.45s;
+	pointer-events: none;
+	visibility: hidden;
+}
+
+.fly-up-lookbook.is-visible {
+	transform: translate3d(0, 0, 0);
+	pointer-events: auto;
+	visibility: visible;
+	transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+}
+
+.fly-up-lookbook-close {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	z-index: 2;
+	width: 44px;
+	height: 44px;
+	border: none;
+	background: transparent;
+	color: var(--color-ink);
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 4px;
+	padding: 0;
+}
+.fly-up-lookbook-close:hover { background: rgba(0, 0, 0, 0.06); }
+.fly-up-lookbook-close:focus-visible {
+	outline: 2px solid var(--color-ink);
+	outline-offset: 2px;
+}
+
+.fly-up-lookbook-inner {
+	position: relative;
+	padding: 20px 20px calc(22px + env(safe-area-inset-bottom, 0px));
+	max-width: 1180px;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: 14px;
+}
+
+.fly-up-lookbook-media {
+	width: 100%;
+	max-width: 420px;
+	max-height: min(40vh, 260px);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+	border-radius: 2px;
+	/* Backdrop for mix-blend-mode: darken so white in the asset tints toward banner beige. */
+	background-color: var(--fly-up-bg);
+	line-height: 0;
+}
+
+.fly-up-lookbook-video {
+	display: block;
+	width: auto;
+	height: auto;
+	max-width: 100%;
+	max-height: min(40vh, 260px);
+	object-fit: contain;
+	object-position: center center;
+	mix-blend-mode: darken;
+}
+
+.fly-up-lookbook-copy {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	max-width: 360px;
+}
+
+/* Match .article-title / body serif: Modern MT Pro Extended only (no synthetic bold). */
+.fly-up-lookbook-title {
+	font-family: var(--font-serif);
+	font-size: 40px;
+	font-weight: 400;
+	line-height: 1.1;
+	letter-spacing: 0;
+	color: var(--color-ink);
+	margin: 0;
+}
+
+.fly-up-lookbook-title .fly-up-elle {
+	font-weight: 400;
+	font-style: normal;
+	text-transform: uppercase;
+	letter-spacing: normal;
+}
+
+.fly-up-lookbook-title + .fly-up-lookbook-dek {
+	margin-top: -8px;
+}
+
+.fly-up-lookbook-title em {
+	font-style: italic;
+	font-weight: 400;
+}
+
+.fly-up-lookbook-dek {
+	font-family: var(--font-sans);
+	font-size: 14px;
+	line-height: 1.5;
+	color: var(--color-ink);
+	margin: 0;
+	font-weight: 400;
+}
+
+.fly-up-lookbook-cta {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	background: var(--color-ink);
+	color: #fff;
+	border: none;
+	padding: 14px 28px;
+	font-family: var(--font-sans);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	cursor: pointer;
+	min-width: 200px;
+	transition: background 0.15s ease;
+}
+
+.fly-up-lookbook-cta:hover { background: #1a1a1a; }
+.fly-up-lookbook-cta:active { background: #2a2a2a; }
+.fly-up-lookbook-cta:focus-visible {
+	outline: 2px solid var(--color-ink);
+	outline-offset: 3px;
+}
+
+.fly-up-lookbook-cta .fly-up-lookbook-cta-icon.pill-icon {
+	width: 18px;
+	height: 18px;
+	flex: 0 0 18px;
+}
+
+@media (min-width: 641px) {
+	.fly-up-lookbook-inner {
+		flex-direction: row;
+		align-items: center;
+		justify-content: flex-start;
+		text-align: left;
+		gap: 40px;
+		padding: 32px 56px calc(32px + env(safe-area-inset-bottom, 0px)) 40px;
+	}
+
+	.fly-up-lookbook-media {
+		flex: 0 1 46%;
+		max-width: none;
+		max-height: 220px;
+		margin: 0;
+	}
+
+	.fly-up-lookbook-video {
+		max-height: 220px;
+	}
+
+	.fly-up-lookbook-copy {
+		flex: 1 1 auto;
+		align-items: flex-start;
+		max-width: none;
+		gap: 14px;
+	}
+
+	.fly-up-lookbook-dek {
+		font-size: 15px;
+		line-height: 1.45;
+		max-width: 400px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fly-up-lookbook {
+		transition-duration: 0.01ms;
+		transition-delay: 0s;
+	}
 }
 
 /* =========================================================

@@ -174,6 +174,76 @@
 		setStep("products");
 	}
 
+	// Fly-up Lookbook promo banner (Figma mobile / desktop). Slides up
+	// 10s after each full page load; close or CTA hides it until reload.
+	var flyUpBanner = document.getElementById("flyUpLookbookBanner");
+	var flyUpClose = document.getElementById("flyUpLookbookClose");
+	var flyUpCta = document.getElementById("flyUpLookbookCta");
+	var flyUpTimer = null;
+
+	function showFlyUpBanner() {
+		if (!flyUpBanner) return;
+		flyUpTimer = null;
+		flyUpBanner.classList.add("is-visible");
+		flyUpBanner.setAttribute("aria-hidden", "false");
+		var v = flyUpBanner.querySelector(".fly-up-lookbook-video");
+		if (!v) return;
+		v.muted = true;
+		v.preload = "auto";
+		try {
+			v.load();
+		} catch (err) { /* ignore */ }
+		function tryPlay() {
+			if (typeof v.play !== "function") return;
+			var p = v.play();
+			if (p && typeof p.catch === "function") {
+				p.catch(function () { /* autoplay policies */ });
+			}
+		}
+		if (v.readyState >= 2) {
+			tryPlay();
+		} else {
+			v.addEventListener("canplay", tryPlay, { once: true });
+			tryPlay();
+		}
+	}
+
+	function hideFlyUpBanner() {
+		if (!flyUpBanner) return;
+		if (flyUpTimer) {
+			window.clearTimeout(flyUpTimer);
+			flyUpTimer = null;
+		}
+		flyUpBanner.classList.remove("is-visible");
+		flyUpBanner.setAttribute("aria-hidden", "true");
+		var v = flyUpBanner.querySelector(".fly-up-lookbook-video");
+		if (v && typeof v.pause === "function") {
+			v.pause();
+		}
+	}
+
+	if (flyUpBanner) {
+		flyUpTimer = window.setTimeout(showFlyUpBanner, 10000);
+
+		if (flyUpClose) {
+			flyUpClose.addEventListener("click", function () {
+				hideFlyUpBanner();
+			});
+		}
+		if (flyUpCta) {
+			flyUpCta.addEventListener("click", function () {
+				hideFlyUpBanner();
+				openLookbook();
+			});
+		}
+
+		document.addEventListener("keydown", function (e) {
+			if (e.key !== "Escape") return;
+			if (!flyUpBanner.classList.contains("is-visible")) return;
+			hideFlyUpBanner();
+		});
+	}
+
 	// step ∈ {"products", "journey"}. The products step covers both
 	// step-1 (empty) and step-2 (active) footer states — those are
 	// driven by the selection count via refreshDrawer().
